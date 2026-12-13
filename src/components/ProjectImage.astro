@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+interface Props {
+  project: CollectionEntry<'projects'>;
+  large?: boolean;
+}
+const { project, large = false } = Astro.props;
+const { screenshot, alt, color } = project.data;
+---
+<div class:list={['frame', color, {large}]}>
+  <div class="window">
+    <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <Image src={screenshot} alt={alt} widths={large ? [600, 1000, 1600, 1920] : [400, 680, 1080]}
+      sizes={large ? '(max-width: 1120px) 86vw, 980px' : '(max-width: 720px) 82vw, (max-width: 1250px) 40vw, 500px'}
+      priority={large} quality={84} />
+  </div>
+</div>
+<style>
+  .frame {
+    padding: 7% 7% 0;
+    aspect-ratio: 1.76;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(125deg, var(--light), var(--dark));
+  }
+  .clay { --light: #ebcbb1; --dark: #ad7566; }
+  .coral { --light: #ffb19f; --dark: #fa6b59; }
+  .gold { --light: #d9c68e; --dark: #8f7042; }
+  .violet { --light: #bebade; --dark: #7268a0; }
+  .window { border-radius: 8px 8px 0 0; box-shadow: 0 8px 35px #10080040; overflow: hidden; transition: transform .32s; }
+  .bar { background: #f6f6f7; display:flex; gap: 4px; padding: 1.7% 2.5%; }
+  i { width: 1.2%; aspect-ratio: 1; border-radius: 50%; background: #c0c1c4; }
+  img { width: 100%; }
+  .large { padding: 5%; aspect-ratio: auto; }
+  .large .window { border-radius: 8px; }
+  @media (hover: hover) {
+    :global(.project:hover) .window { transform: translateY(-2%); }
+  }
+</style>

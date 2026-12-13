@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import ProjectImage from './ProjectImage.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="section" id="portfolio" aria-labelledby="work-title">
+  <div class="section-head">
+    <h2 id="work-title">Selected work<span>.</span></h2>
+    <div role="group" aria-label="Filter projects" id="filters" hidden>
+      {['All', 'Client', 'Personal'].map((label) => (
+        <button type="button" aria-pressed={label === 'All'} data-filter={label}>{label}</button>
+      ))}
+    </div>
+    <span class="sr-only" role="status" id="count"></span>
+  </div>
+  <div class="grid gap-x-8 gap-y-12 min-[721px]:grid-cols-2">
+    {projects.map(project => (
+      <a href={`/work/${project.id}/`} class="project" data-category={project.data.category}>
+        <ProjectImage project={project} />
+        <div class="flex items-center justify-between gap-3 mt-5 mb-2">
+          <h3>{project.data.title}</h3>
+          <ArrowUpRight size={24} class="shrink-0 text-accent" />
+        </div>
+        <p>{project.data.summary}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<script>
+  const group = document.querySelector<HTMLElement>('#filters')!;
+  const buttons = group.querySelectorAll('button');
+  const projects = document.querySelectorAll<HTMLElement>('[data-category]');
+  const count = document.querySelector('#count')!;
+  group.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      for (const option of buttons) option.setAttribute('aria-pressed', String(button === option));
+      let visible = 0;
+      for (const project of projects) {
+        project.hidden = filter !== 'All' && project.dataset.category !== filter;
+        if (!project.hidden) visible++;
+      }
+      count.textContent = visible === 1 ? '1 project shown' : visible + ' projects shown';
+    });
+  }
+</script>
+
+<style>
+  .section-head { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; margin-bottom: 32px; }
+  #filters { display: flex; gap: 5px; }
+  button { border-radius: 999px; cursor: pointer; color: var(--color-muted); padding: 8px 17px; font-size: 15px; font-weight: 550; }
+  button:hover { color: white; background: #192026; }
+  button[aria-pressed=true] { color: var(--color-accent); background: #14312f; }
+  .project:hover h3 { color: var(--color-accent); }
+  .project p { max-width: 48ch; }
+  @media (max-width: 520px) {
+    .section-head { flex-direction: column; align-items: start; }
+  }
+</style>

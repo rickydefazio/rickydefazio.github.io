@@ -1,0 +1,127 @@
+---
+import { Image } from 'astro:assets';
+import ArrowDown from '@lucide/astro/icons/arrow-down';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import portrait from '../../img/main_photo.png';
+---
+<section class="hero" aria-labelledby="intro">
+  <div>
+    <p class="status"><span></span>Available for freelance work</p>
+    <h1 id="intro">Senior Software<br /><span>Engineer.</span></h1>
+    <p class="intro">I’m <strong>Ricky DeFazio</strong>, an <strong class="whitespace-nowrap">AI-native</strong> developer building websites and web apps for small businesses and enterprise teams.</p>
+    <div class="actions">
+      <a href="#portfolio" class="button primary">View work <ArrowDown size={18} /></a>
+      <a href="#contact" class="button"><Mail size={17} /> Get in touch</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="photo">
+      <Image src={portrait} alt="Ricky DeFazio" widths={[320, 480, 720]} sizes="(max-width: 720px) 160px, 350px" priority />
+    </div>
+    <span class="location"><MapPin size={15} class="text-accent" /> Remote, USA</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 1.46fr 1fr;
+    align-items: center;
+    padding-block: clamp(65px, 6.3vw, 104px);
+  }
+  .status, .location {
+    display: flex;
+    align-items: center;
+    font: 500 13px/1.5 var(--font-mono);
+    gap: 12px;
+  }
+  .status { color: #adc5c6; }
+  .status span {
+    width: 8px;
+    height: 8px;
+    margin-left: 4px;
+    background: var(--color-accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px #50e2ce15, 0 0 14px #50e2ce50;
+  }
+  h1 {
+    font-size: clamp(3.25rem, 6.45vw, 5.65rem);
+    margin-block: 24px;
+    line-height: 1.01;
+    letter-spacing: -.065em;
+  }
+  h1 span { color: var(--color-accent); }
+  .intro { max-width: 485px; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.6; }
+  .actions { margin-top: 34px; }
+  .portrait {
+    position: relative;
+    isolation: isolate;
+    width: 86%;
+    max-width: 405px;
+    margin-inline: auto;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: -17%;
+    z-index: -1;
+    background:
+      linear-gradient(#7efae615 1px,transparent 1px) center / 36px 36px,
+      linear-gradient(90deg,#7efae615 1px,transparent 1px) center / 36px 36px,
+      radial-gradient(circle, #26e6c92d, transparent 66%);
+    mask-image: radial-gradient(ellipse, black 34%, transparent 71%);
+  }
+  .orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed #67e6dc52;
+    border-radius: 50%;
+    transform: rotate(-32deg);
+  }
+  .orbit::before, .orbit::after {
+    content: '';
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    top: calc(50% - 4.5px);
+    right: -5px;
+    background: var(--color-accent);
+    box-shadow: 0 0 18px #50e2ce90;
+  }
+  .orbit::after { left: -5px; }
+  .photo {
+    border-radius: 50%;
+    overflow: hidden;
+    width: 85%;
+    background: linear-gradient(150deg, #cffff6, #60b9b5 80%);
+    box-shadow: 0 0 0 7px var(--color-ink), 0 0 0 8px #58dcce99;
+  }
+  .photo img { mix-blend-mode: luminosity; width: 100%; filter: contrast(1.08); }
+  .location {
+    position: absolute;
+    bottom: 8%;
+    right: 1%;
+    border: 1px solid #324143;
+    background: #11191c;
+    border-radius: 9px;
+    padding: 10px 15px;
+    gap: 8px;
+    box-shadow: 0 10px 22px #0004;
+  }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-block: 34px 50px; gap: 30px; }
+    .portrait { grid-row: 1; width: 178px; }
+    .location { display: none; }
+    h1 { font-size: clamp(2.3rem, 10.9vw, 4.65rem); margin-block: 16px; }
+    .intro { margin-inline: auto; text-wrap: balance; }
+    .status, .actions { justify-content: center; }
+    .actions { margin-top: 25px; }
+    .status { font-size: 12px; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Layout from '../../layouts/Layout.astro';
+import ProjectImage from '../../components/ProjectImage.astro';
+import Testimonial from '../../components/Testimonial.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(project => ({
+    params: { id: project.id }, props: { project },
+  }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, summary, screenshot, url, source, category } = project.data;
+const { Content } = await render(project);
+---
+<Layout title={`${title} | Ricky DeFazio`} description={summary} image={screenshot}>
+  <article class="py-12 md:py-18">
+    <a href="/#portfolio" class="inline-flex items-center gap-2 text-muted"><ArrowLeft size={17} /> All work</a>
+    <p class="mt-12 font-mono text-sm text-accent">{category} project</p>
+    <h1 class="mt-3">{title}</h1>
+    <p class="text-xl mt-5 max-w-2xl">{summary}</p>
+    <div class="actions mt-7 mb-12">
+      <a class="button primary" href={url}>Visit site <ArrowUpRight size={18} /></a>
+      {source && <a class="button" href={source}>View source <ArrowUpRight size={18} /></a>}
+    </div>
+    <ProjectImage project={project} large />
+    <div class="copy max-w-2xl mx-auto">
+      <Content />
+      <Testimonial project={project} />
+      <a href="/#contact" class="button mt-12">Discuss a project <ArrowUpRight size={18} /></a>
+    </div>
+  </article>
+</Layout>
+<style>
+  .copy :global(h2) { font-size: clamp(26px, 3vw, 34px); margin: 48px 0 14px; }
+  .copy :global(p) { line-height: 1.8; }
+  .copy :global(figure) { margin-top: 48px; }
+</style>

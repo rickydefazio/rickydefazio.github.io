@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Projects from '../components/Projects.astro';
+import Testimonial from '../components/Testimonial.astro';
+import { profile } from '../profile';
+const clients = await getCollection('projects', ({data}) => !!data.testimonial);
+---
+<Layout>
+  <Hero />
+  <Projects />
+  <section id="about-me" class="section" aria-labelledby="about-title">
+    <div class="grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 id="about-title">About me<span>.</span></h2>
+        <p class="mt-6 mb-4">I’m a US-based senior software engineer with nearly seven years of professional experience. I’ve built websites and web applications both independently and as part of enterprise teams.</p>
+        <p class="mb-4">AI tools are part of my workflow from planning through testing. For this portfolio, I used Codex to review the old jQuery template, build reusable Astro components, and test keyboard navigation with Playwright.</p>
+        <p>Alongside my full-time role, I take on freelance projects remotely. I work with clients from the first design conversation through development and launch.</p>
+      </div>
+      <div class="services">
+        <h3>Freelance services</h3>
+        <p>Full-stack development, interface design, performance optimization, and debugging.</p>
+        <dl>
+          <div><dt>Hourly work</dt><dd>From $100/hr</dd></div>
+          <div><dt>Fixed-price projects</dt><dd>From $2,000</dd></div>
+        </dl>
+      </div>
+    </div>
+    <h3 class="mt-16 mb-7">What clients say</h3>
+    <div class="grid md:grid-cols-2 gap-10">
+      {clients.map(project => <Testimonial project={project} />)}
+    </div>
+  </section>
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 id="contact-title">Let’s work together<span>.</span></h2>
+    <p class="mt-4 mb-7">Tell me what you’re building, who it’s for, and when you’d like to launch.</p>
+    <div class="actions">
+      <a class="button primary" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={18} /></a>
+      <a class="button" href={`tel:${profile.phone}`}>{profile.phoneLabel}</a>
+    </div>
+  </section>
+</Layout>
+<style>
+  .services { background: #11171c; border-radius: 16px; padding: clamp(22px,3vw,36px); }
+  .services p { margin: 10px 0 22px; }
+  dl div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--color-line); }
+  dd { color: var(--color-accent); }
+</style>

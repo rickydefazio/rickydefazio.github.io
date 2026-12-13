@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { testimonial, title } = project.data;
+---
+{testimonial && (
+  <figure class="flex flex-col justify-between gap-6 border-l-2 border-accent pl-6">
+    <blockquote class="text-lg leading-relaxed">“{testimonial.quote}”</blockquote>
+    <figcaption class="flex items-center gap-3">
+      <Image src={testimonial.avatar} alt="" width={92} height={92} fit="cover" class="size-11 rounded-full" />
+      <div>
+        <strong>{testimonial.name}</strong>
+        <p class="text-sm">{title}</p>
+      </div>
+    </figcaption>
+  </figure>
+)}
