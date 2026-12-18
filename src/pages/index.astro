@@ -38,7 +38,6 @@ const clients = await getCollection('projects', ({data}) => !!data.testimonial);
     <p class="mt-4 mb-7">Tell me what you’re building, who it’s for, and when you’d like to launch.</p>
     <div class="actions">
       <a class="button primary" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={18} /></a>
-      <a class="button" href={`tel:${profile.phone}`}>{profile.phoneLabel}</a>
     </div>
   </section>
 </Layout>
