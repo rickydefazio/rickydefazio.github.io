@@ -26,7 +26,7 @@ test('keyboard filters and section navigation', async ({ page }) => {
     await expect(page.locator('#' + section)).toBeInViewport();
   }
   await expect(page.locator('a[href^="mailto:"]')).toBeVisible();
-  await expect(page.locator('a[href^="tel:"]')).toBeVisible();
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
